@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bell } from 'lucide-react'
 import QueueStatCard from '../components/QueueStatCard'
 import QueueProgress from '../components/QueueProgress'
 import QueueList from '../components/QueueList'
 import NotificationToggle from '../components/NotificationToggle'
+import QueueToast from '../components/QueueToast'
 import {
   getCurrentAppointment,
   getQueueStatus,
@@ -17,12 +18,14 @@ import {
   isTurnNear,
   formatTime,
   getDayLabel,
+  getNearMessage,
 } from '../utils/queueHelpers'
 import '../patient.css'
 
 // مؤقتاً، لحد ما Member 2 يجهز AuthContext
 const TEMP_PATIENT_ID = 'user-001'
 const NOTIFY_THRESHOLD = 3
+const POLL_MS = 10000 // تحديث الطابور كل 10 ثواني
 
 function CurrentBooking() {
   const [appointment, setAppointment] = useState(null)
@@ -31,7 +34,20 @@ function CurrentBooking() {
   const [loading, setLoading] = useState(true)
   const [notify, setNotify] = useState(true)
   const [cancelling, setCancelling] = useState(false)
+  const [toast, setToast] = useState('')
 
+  // نحتفظ بآخر قيمة "قدامك" وحالة المفتاح من غير ما نعيد تشغيل الـ polling
+  const aheadRef = useRef(null)
+  const notifyRef = useRef(true)
+
+  const closeToast = useCallback(() => setToast(''), [])
+
+  const handleNotifyChange = (value) => {
+    setNotify(value)
+    notifyRef.current = value
+  }
+
+  // تحميل أول مرة
   useEffect(() => {
     async function load() {
       const apt = await getCurrentAppointment(TEMP_PATIENT_ID)
@@ -40,6 +56,7 @@ function CurrentBooking() {
           getQueueStatus(apt.doctorId),
           getDoctorById(apt.doctorId),
         ])
+        if (q) aheadRef.current = getPatientsAhead(apt.queueNumber, q.currentNumber)
         setAppointment(apt)
         setQueue(q)
         setDoctor(doc)
@@ -49,12 +66,40 @@ function CurrentBooking() {
     load()
   }, [])
 
+  // تحديث الطابور كل فترة + التنبيه
+  useEffect(() => {
+    if (!appointment) return
+
+    const timer = setInterval(async () => {
+      const q = await getQueueStatus(appointment.doctorId)
+      if (!q) return
+
+      const newAhead = getPatientsAhead(appointment.queueNumber, q.currentNumber)
+      const prevAhead = aheadRef.current
+
+      if (
+        notifyRef.current &&
+        prevAhead !== null &&
+        newAhead < prevAhead &&
+        newAhead <= NOTIFY_THRESHOLD
+      ) {
+        setToast(getNearMessage(newAhead))
+      }
+
+      aheadRef.current = newAhead
+      setQueue(q)
+    }, POLL_MS)
+
+    return () => clearInterval(timer)
+  }, [appointment])
+
   const handleCancel = async () => {
     if (!window.confirm('متأكدة إنك عايزة تلغي الحجز؟')) return
     setCancelling(true)
     await cancelAppointment(appointment.id)
     setAppointment(null)
     setQueue(null)
+    setToast('')
     setCancelling(false)
   }
 
@@ -95,7 +140,7 @@ function CurrentBooking() {
           {near && (
             <div className="mq-alert">
               <Bell size={18} />
-              <span>دورك قرّب: فاضل {ahead} مرضى قدامك</span>
+              <span>{getNearMessage(ahead)}</span>
             </div>
           )}
 
@@ -115,7 +160,7 @@ function CurrentBooking() {
           <QueueList patients={queue.waitingPatients} myNumber={myNumber} />
           <NotificationToggle
             enabled={notify}
-            onChange={setNotify}
+            onChange={handleNotifyChange}
             threshold={NOTIFY_THRESHOLD}
           />
           <button
@@ -128,6 +173,8 @@ function CurrentBooking() {
           </button>
         </div>
       </div>
+
+      <QueueToast message={toast} onClose={closeToast} />
     </div>
   )
 }

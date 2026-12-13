@@ -37,3 +37,10 @@ export function getDayLabel(dateString) {
     month: 'long',
   })
 }
+
+export function getNearMessage(ahead) {
+  if (ahead <= 0) return 'دورك دلوقتي! اتفضل ادخل للدكتور'
+  if (ahead === 1) return 'دورك قرّب: فاضل مريض واحد قدامك'
+  if (ahead === 2) return 'دورك قرّب: فاضل مريضين قدامك'
+  return `دورك قرّب: فاضل ${ahead} مرضى قدامك`
+}
