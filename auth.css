@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap");
+
+.mq-auth {
+  --teal: #0f766e; --teal-dark: #0b5d57; --ink: #0f172a; --muted: #64748b;
+  --line: #cbd5e1; --bg: #f8fafc; --danger: #b91c1c; --danger-bg: #fee2e2;
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh;
+  font-family: "Cairo", system-ui, sans-serif; color: var(--ink);
+}
+/* في RTL العمود الأول يمين: الخلفية الخضرا يمين والفورم شمال زي التصميم */
+.mq-auth__brand { order: 1; background: var(--teal); color: #fff; display: flex; align-items: center; padding: 48px 64px; }
+.mq-auth__form { order: 2; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 32px 24px; }
+.mq-auth__logo { font-weight: 800; font-size: 1.2rem; margin: 0 0 24px; }
+.mq-auth__brand h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.3; margin: 0 0 16px; }
+.mq-auth__sub { font-size: 1.1rem; margin: 0; opacity: .9; }
+
+.mq-auth__card { width: 100%; max-width: 440px; }
+.mq-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #e2e8f0; border-radius: 14px; margin-bottom: 28px; }
+.mq-tabs a { text-align: center; padding: 10px; border-radius: 10px; font-weight: 700; color: var(--muted); text-decoration: none; }
+.mq-tabs a.active { background: #fff; color: var(--ink); }
+
+.mq-field { margin-bottom: 18px; }
+.mq-field label { display: block; margin-bottom: 8px; font-weight: 600; }
+.mq-input { position: relative; display: flex; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.mq-input:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, .2); }
+.mq-input.has-error { border-color: var(--danger); }
+.mq-input input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 14px 16px; font: inherit; outline: 0; text-align: start; }
+.mq-eye { border: 0; background: none; padding: 0 14px; color: var(--muted); cursor: pointer; display: flex; }
+.mq-error { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; color: var(--danger); font-size: .875rem; }
+.mq-server-error { display: flex; align-items: center; gap: 8px; background: var(--danger-bg); color: var(--danger); padding: 10px 14px; border-radius: 10px; margin: 0 0 16px; font-weight: 600; }
+.mq-forgot { display: inline-block; margin-bottom: 20px; color: var(--teal); font-weight: 600; }
+
+.mq-submit { width: 100%; padding: 14px; border: 0; border-radius: 14px; background: var(--teal); color: #fff; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+.mq-submit:hover:not(:disabled) { background: var(--teal-dark); }
+.mq-submit:disabled { opacity: .7; cursor: wait; }
+.mq-submit:focus-visible, .mq-tabs a:focus-visible, .mq-eye:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.mq-note { margin: 20px 0 0; font-size: .875rem; color: var(--muted); }
+
+@media (max-width: 800px) {
+  .mq-auth { grid-template-columns: 1fr; }
+  .mq-auth__brand { order: 1; padding: 32px 24px; }
+  .mq-auth__brand h1 { font-size: 1.7rem; }
+  .mq-auth__form { order: 2; align-items: flex-start; }
+}
