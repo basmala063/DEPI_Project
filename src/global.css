@@ -16,3 +16,71 @@ input, select, button { font-family: inherit; }
 .nav-links .active { color: var(--main); font-weight: 700; }
 .nav-buttons { display: flex; gap: 12px; margin-right: auto; }
 .footer { background: var(--dark); color: #cbd5e1; text-align: center; padding: 25px; margin-top: 40px; }
+
+
+/* ===== Navbar responsive ===== */
+.navbar {
+  background: var(--main);
+  padding: 16px 0;
+  border-bottom: 0;
+  animation: navDrop 0.5s ease-out;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+@keyframes navDrop {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.navbar .logo { color: #fff; font-size: 26px; }
+.navbar .logo span { width: 40px; background: #fff; color: var(--main); }
+
+.navbar .nav-links a {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.2s;
+}
+.navbar .nav-links a:hover,
+.navbar .nav-links .active { color: #fff; }
+
+.navbar .btn {
+  background: #fff;
+  color: var(--main);
+  border-color: #fff;
+  font-size: 17px;
+  padding: 9px 26px;
+}
+.navbar .btn-outline { background: transparent; color: #fff; }
+
+/* القايمة وزرار ☰ */
+.nav-menu { display: flex; align-items: center; gap: 35px; flex: 1; }
+.nav-toggle { display: none; background: none; border: 0; color: #fff; cursor: pointer; margin-right: auto; }
+
+.nav-toggle svg { transition: transform 0.3s; }
+.nav-toggle.open svg { transform: rotate(90deg); }
+
+@media (max-width: 1120px) {
+  .container { width: 92%; }
+  .nav-content { gap: 0; }
+  .nav-toggle { display: block; }
+
+  .nav-menu {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    max-height: 0;
+    padding: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s, visibility 0.4s;
+  }
+  .nav-menu.open { max-height: 480px; padding: 14px 0 6px; opacity: 1; visibility: visible; }
+
+  .nav-links { flex-direction: column; gap: 0; }
+  .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+  .nav-buttons { margin-right: 0; }
+  .nav-buttons .btn { flex: 1; }
+} 
