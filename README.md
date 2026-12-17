@@ -152,10 +152,10 @@ To deploy:
 
 | Role | Email | Default Password |
 |---|---|---|
-| Patient | patient@mediqueue.com | Patient123 |
-| Receptionist | reception@mediqueue.com | Reception123 |
-| Doctor | doctor@mediqueue.com | Doctor123 |
-| Admin | admin@mediqueue.com | Admin123 |
+| Patient | patient@mediqueue.com | welcome12345678 |
+| Receptionist | reception@mediqueue.com | welcome12345678 |
+| Doctor | doctor@mediqueue.com | welcome12345678 |
+| Admin | admin@mediqueue.com | welcome12345678 |
 
 **Note:** If `STAFF_PASSWORD` was configured before the staff accounts were first created, staff accounts use that password instead.
 
