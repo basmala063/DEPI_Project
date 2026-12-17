@@ -363,6 +363,18 @@ app.put(
             });
         }
 
+        // نسخة قديمة عند الموظف ماتمسحش حجز اتعمل بعدها
+        for (const booking of old.bookings || []) {
+            if (booking.status) continue;
+            const has = (p) => p.id === booking.id;
+            const entry = old.queues[booking.doctorId]?.waitingPatients.find(has);
+            const queue = next.queues?.[booking.doctorId];
+            if (entry && queue && !queue.waitingPatients.some(has)) {
+                queue.waitingPatients.push(entry);
+                queue.lastNumber = Math.max(queue.lastNumber || 0, entry.queueNumber);
+            }
+        }
+
         await save(next);
         res.json({ ok: true });
     })
