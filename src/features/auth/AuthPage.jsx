@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, AlertCircle } from "lucide-react";
 import { useAuth, ROLE_HOME } from "../../context/AuthContext";
@@ -44,9 +44,9 @@ export default function AuthPage({ mode = "login" }) {
 
   // لو المستخدم كان داخل أصلاً أول ما الصفحة فتحت، نحوّله للوحته.
   // (بعد الدخول من الفورم، الـ navigate تحت هو اللي بيتحكم في التحويل)
-  const wasAuthenticated = useRef(isAuthenticated);
-  if (wasAuthenticated.current && isAuthenticated) return <Navigate to={ROLE_HOME[role] || "/"} replace />;
-
+    if (isAuthenticated) {
+        return <Navigate to={ROLE_HOME[role] || "/"} replace />;
+    }
   const onChange = (e) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
