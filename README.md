@@ -13,22 +13,23 @@ Developed as a **DEPI Graduation Project** by a team of five.
 Here are some screenshots of the MediQueue application:
 
 ### Home Page
-![Home Page](screenshots/home.png)
+![Home Page](screenshots/Screenshot%202026-12-17%20175631.png)
+![Specialties Section](screenshots/Screenshot%202026-12-17%20175640.png)
 
 ### Patient Dashboard
-![Patient Dashboard](screenshots/patient-dashboard.png)
+![Patient Dashboard](screenshots/Screenshot%202026-12-17%20175706.png)
 
 ### Doctor & Booking Pages
-![Doctors and Booking](screenshots/booking.png)
+![Doctors and Booking](screenshots/Screenshot%202026-12-17%20175658.png)
 
 ### Live Queue
-![Live Queue](screenshots/live-queue.png)
+![Live Queue](screenshots/Screenshot%202026-12-17%20175719.png)
 
-### Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+### Appointment History
+![Appointment History](screenshots/Screenshot%202026-12-17%20175714.png)
 
 ### Authentication
-![Login Page](screenshots/login.png)
+![Login Page](screenshots/Screenshot%202026-12-17%20175559.png)
 
 ---
 
