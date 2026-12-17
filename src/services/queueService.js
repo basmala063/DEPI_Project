@@ -1,29 +1,27 @@
 import { getReceptionQueue, readClinicStore, writeClinicStore } from "./clinicStore";
-import { ACTIVE, today, myBookings, addBooking, removeBooking, addReview } from "./bookingRules";
-import { API, api, pull } from "./sync";
+import { ACTIVE, today, myBookings } from "./bookingRules";
+import { api, pull } from "./sync";
 
 // مع السيرفر: الطلب يروح للداتا بيز. من غيره: يتحفظ في المتصفح
-async function change(method, path, body, local) {
-  if (!API) return writeClinicStore(local);
+async function change(method, path, body) {
   await api(method, path, body);
   await pull();
 }
-const me = () => JSON.parse(localStorage.getItem("mediqueue_auth")).user;
 
-export const bookAppointment = (user, doctorId, time) =>
-  change("POST", "/api/bookings", { doctorId, time }, (s) => addBooking(s, user, doctorId, time));
+export const bookAppointment = (_user, doctorId, time) =>
+  change("POST", "/api/bookings", { doctorId, time });
 export const cancelAppointment = (id) =>
-  change("DELETE", `/api/bookings/${id}`, undefined, (s) => removeBooking(s, me().id, id));
+  change("DELETE", `/api/bookings/${id}`, undefined);
 export const submitReview = (review) =>
-  change("POST", "/api/reviews", review, (s) => addReview(s, me().id, review));
+  change("POST", "/api/reviews", review);
 
 export async function getCurrentAppointment(patientId) {
-  if (API) await pull();
+  await pull();
   return myBookings(readClinicStore(), patientId).find((b) => b.date === today() && ACTIVE.includes(b.status)) || null;
 }
 
 export async function getAppointmentHistory(patientId) {
-  if (API) await pull();
+  await pull();
   return myBookings(readClinicStore(), patientId).filter((b) => b.date !== today() || !ACTIVE.includes(b.status));
 }
 

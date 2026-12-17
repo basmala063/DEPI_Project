@@ -2,7 +2,7 @@ import { mockUsers } from "../data/mockUsers";
 
 // لما الـ Backend يجهز: غيّر USE_MOCK إلى false وخلي الـ API_URL يشاور على السيرفر.
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5000" : "");
+const API_URL = import.meta.env.DEV ? "http://localhost:5000" : "";
 const delay = (ms = 500) => new Promise((r) => setTimeout(r, ms));
 
 const safeUser = (user) => {
