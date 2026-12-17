@@ -46,7 +46,7 @@ export default function ForgotPasswordPage() {
     if (Object.keys(found).length) return;
     setLoading(true);
     try {
-      await resetPasswordRequest({ email: form.email, password: form.password });
+      await resetPasswordRequest({ email: form.email, password: form.password, code: form.code });
       setStep("done");
     } catch (err) {
       setServerError(err.message);
@@ -81,6 +81,7 @@ export default function ForgotPasswordPage() {
             <form onSubmit={submitReset} noValidate>
               <h2 style={{ marginTop: 0 }}>كلمة مرور جديدة</h2>
               <p className="mq-note" style={{ marginTop: 0, marginBottom: 20 }}>نسخة تجريبية: بدل لينك الإيميل، اكتب كلمة المرور الجديدة هنا.</p>
+              <input name="code" inputMode="numeric" dir="ltr" placeholder="الكود اللي وصلك على الإيميل" value={form.code || ""} onChange={(e) => setForm((v) => ({ ...v, code: e.target.value }))} style={{ width: "100%", padding: 12, marginBottom: 16 }} />
               <Field id="password" label="كلمة المرور الجديدة" type="password" value={form.password} onChange={onChange}
                 error={errors.password} autoComplete="new-password" />
               <Field id="confirmPassword" label="تأكيد كلمة المرور" type="password" value={form.confirmPassword}

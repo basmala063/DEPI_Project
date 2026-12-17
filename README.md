@@ -1,16 +1,25 @@
-# React + Vite
+# MediQueue
+موقع حجز وإدارة طابور العيادات. React + Vite، وExpress + MongoDB.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## المميزات
+- المريض: حجز لنفس اليوم، متابعة الدور، إلغاء، سجل وتقييم، استعادة كلمة المرور.
+- السكرتارية والدكتور: إدارة الطابور. الإدارة: لوحة الإدارة. شاشة دور عامة.
 
-Currently, two official plugins are available:
+## التشغيل
+المطلوب: Node.js 22 وداتا بيز MongoDB (مثل Atlas).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. انسخ `server/.env.example` إلى `server/.env` و`.env.example` إلى `.env` واملأ القيم.
+2. السيرفر: `cd server && npm install && npm start`
+3. الموقع (terminal تاني): `npm install && npm run dev`
 
-## React Compiler
+من غير `VITE_API_URL` الموقع بيشتغل ببيانات المتصفح فقط.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## النشر على Render
+- New > Web Service واختار الـ repo.
+- Build: `npm install && npm run build && cd server && npm install`
+- Start: `node server/index.js`
+- Variables: `MONGODB_URI`, `JWT_SECRET`, `VITE_API_URL` (رابط الموقع من غير / في الآخر), `STAFF_PASSWORD`, `TZ=Africa/Cairo`
+- لإرسال كود الباسورد بالإيميل: `SMTP_USER`, `SMTP_PASS` (Gmail App Password). من غيرهم الكود بيظهر في log السيرفر.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## حدود النسخة
+مشروع تعليمي: لا تُدخل بيانات مرضى حقيقية. تعديلين من الموظفين في نفس اللحظة ممكن واحد يغطي التاني.

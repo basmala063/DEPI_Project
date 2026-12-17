@@ -1,7 +1,7 @@
 import { mockUsers } from "../data/mockUsers";
 
 // لما الـ Backend يجهز: غيّر USE_MOCK إلى false وخلي الـ API_URL يشاور على السيرفر.
-const USE_MOCK = true;
+const USE_MOCK = !import.meta.env.VITE_API_URL;
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const delay = (ms = 500) => new Promise((r) => setTimeout(r, ms));
 
@@ -48,8 +48,8 @@ export async function forgotPasswordRequest({ email }) {
 }
 
 // POST /api/auth/reset-password  (في الحقيقي بياخد token من لينك الإيميل بدل email)
-export async function resetPasswordRequest({ email, password }) {
-  if (!USE_MOCK) return post("/api/auth/reset-password", { email, password });
+export async function resetPasswordRequest({ email, password, code }) {
+  if (!USE_MOCK) return post("/api/auth/reset-password", { email, password, code });
   await delay();
   const user = mockUsers.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
   if (!user) throw new Error("الحساب مش موجود");
