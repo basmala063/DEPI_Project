@@ -1,7 +1,6 @@
 import { subscribeClinicStore, writeClinicStore, readClinicStore } from "./clinicStore";
 
-export const API = import.meta.env.VITE_API_URL;
-let last = "";
+export const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5000" : "");let last = "";
 const auth = () => { try { return JSON.parse(localStorage.getItem("mediqueue_auth")) || {}; } catch { return {}; } };
 const strip = (s) => JSON.stringify({ ...s, updatedAt: 0 });
 
@@ -35,7 +34,7 @@ async function push(data) {
 }
 
 export async function startSync() {
-  if (!API) return;
+  
   await pull();
   subscribeClinicStore(push);
   setInterval(pull, 5000);
