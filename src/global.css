@@ -4,7 +4,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: "Cairo", sans-serif; background: #f8fafc; color: var(--dark); }
 a { text-decoration: none; color: inherit; }
-input, select, button { font-family: inherit; }
+input, select, button, textarea { font-family: inherit; }
 .container { width: 80%; max-width: 1100px; margin: 0 auto; }
 .btn { display: inline-block; background: var(--main); color: white; border: 2px solid var(--main); border-radius: 10px; padding: 8px 20px; font-weight: 700; text-align: center; cursor: pointer; }
 .btn-outline { background: white; color: var(--main); }
@@ -16,3 +16,26 @@ input, select, button { font-family: inherit; }
 .nav-links .active { color: var(--main); font-weight: 700; }
 .nav-buttons { display: flex; gap: 12px; margin-right: auto; }
 .footer { background: var(--dark); color: #cbd5e1; text-align: center; padding: 25px; margin-top: 40px; }
+
+/* شارات الحالة المشتركة */
+.mq-badge { display: inline-flex; align-items: center; justify-content: center; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.mq-badge--progress { background: #dbeafe; color: #1d4ed8; }
+.mq-badge--waiting { background: #f1f5f9; color: #475569; }
+.mq-badge--notified { background: #ffedd5; color: #c2410c; }
+.mq-badge--done { background: #dcfce7; color: #15803d; }
+.mq-badge--skipped { background: #fef9c3; color: #a16207; }
+.mq-badge--cancelled { background: #fee2e2; color: #b91c1c; }
+
+/* نوافذ الإضافة والتعديل المشتركة */
+.mq-modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+.mq-modal { background: #ffffff; border-radius: 18px; width: 100%; max-width: 460px; padding: 24px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22); }
+.mq-modal__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.mq-modal__header h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; color: var(--dark); }
+.mq-modal__sub { color: #64748b; font-size: 14px; margin-bottom: 18px; }
+.mq-icon-btn { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--dark); }
+.mq-form-group { margin-bottom: 16px; }
+.mq-form-group label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--dark); }
+.mq-form-group input, .mq-form-group select, .mq-form-group textarea { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; background: #ffffff; color: var(--dark); }
+.mq-form-group input:focus, .mq-form-group select:focus, .mq-form-group textarea:focus { outline: none; border-color: var(--main); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15); }
+.mq-form-err { color: #b91c1c; font-size: 13px; margin-top: 5px; font-weight: 600; }
+.mq-modal__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }

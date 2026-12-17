@@ -34,6 +34,11 @@
 .mq-submit:disabled { opacity: .7; cursor: wait; }
 .mq-submit:focus-visible, .mq-tabs a:focus-visible, .mq-eye:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .mq-note { margin: 20px 0 0; font-size: .875rem; color: var(--muted); }
+.mq-demo-box { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+.mq-demo-box summary { cursor: pointer; font-weight: 600; color: var(--teal); }
+.mq-demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mq-demo-pill { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.mq-demo-pill:hover { border-color: var(--teal); color: var(--teal); }
 
 @media (max-width: 800px) {
   .mq-auth { grid-template-columns: 1fr; }

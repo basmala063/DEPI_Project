@@ -109,6 +109,33 @@ export default function AuthPage({ mode = "login" }) {
               ? "السكرتارية والأطباء بيدخلوا من نفس الصفحة وبيتحولوا للوحتهم تلقائياً."
               : "الحساب الجديد بيتعمل كمريض. حسابات الأطباء والسكرتارية بتضيفها الإدارة."}
           </p>
+
+          {isLogin && (
+            <details className="mq-demo-box">
+              <summary>حسابات تجريبية للاختبار السريع</summary>
+              <div className="mq-demo-actions">
+                {[
+                  { label: "سكرتارية", email: "reception@mediqueue.com", pass: "Reception123" },
+                  { label: "إدارة", email: "admin@mediqueue.com", pass: "Admin123" },
+                  { label: "دكتور", email: "doctor@mediqueue.com", pass: "Doctor123" },
+                  { label: "مريض", email: "patient@mediqueue.com", pass: "Patient123" },
+                ].map((acc) => (
+                  <button
+                    key={acc.email}
+                    type="button"
+                    className="mq-demo-pill"
+                    onClick={() => {
+                      setForm((f) => ({ ...f, email: acc.email, password: acc.pass }));
+                      setErrors({});
+                      setServerError("");
+                    }}
+                  >
+                    {acc.label}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
         </div>
       </section>
 
